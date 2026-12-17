@@ -37,8 +37,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         installHotKeys()
         Engine.shared.start()
 
-        // 权限还没给全时，启动就把引导窗口摆出来
-        if !AXIsProcessTrusted() || !CGPreflightScreenCaptureAccess() { showSetup() }
+        // 辅助功能是唯一必需的权限，缺它时启动就把引导窗口摆出来
+        if !AXIsProcessTrusted() { showSetup() }
     }
 
     func applicationWillTerminate(_ note: Notification) {
@@ -120,8 +120,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         Task { @MainActor in
             if let text = await Selection.current() {
                 explain(text, fromScreen: false)
-            } else {
+            } else if !AXIsProcessTrusted() {
+                showSetup()
+            } else if CGPreflightScreenCaptureAccess() {
                 explainRegion()
+            } else {
+                lessonPanel.showMessage(title: "先选中一段英文",
+                                        body: "用鼠标选中要讲解的单词、短语或句子，再按 ⌥D。")
             }
         }
     }

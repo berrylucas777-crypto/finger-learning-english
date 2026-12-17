@@ -1,6 +1,6 @@
 {
   "name": "finger-learning-english",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "指尖英语：选中任何英文，按 ⌥D，Claude 当场讲解单词、短语和句式。macOS 菜单栏应用。",
   "keywords": ["english", "learning", "translate", "macos", "menubar", "claude", "claude-code"],
   "license": "MIT",
