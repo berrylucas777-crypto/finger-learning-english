@@ -38,6 +38,13 @@ cat > "$APP/Contents/Info.plist" <<EOF
 </plist>
 EOF
 
-codesign --force --sign - "$APP"
+# 钥匙串里有固定签名证书就用它：签名身份稳定，更新后系统权限保持有效。
+# 其他环境回落到临时签名（每次重新编译后需要重新授权）。
+IDENTITY="${FE_SIGN_IDENTITY:-FingerEnglish Local Signing}"
+if security find-identity -p codesigning | grep -q "\"$IDENTITY\""; then
+  codesign --force --sign "$IDENTITY" "$APP"
+else
+  codesign --force --sign - "$APP"
+fi
 ditto -c -k --keepParent "$APP" dist/FingerEnglish.zip
 echo "OK: $(pwd)/$APP  (v$VERSION)"
