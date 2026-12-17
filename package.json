@@ -1,0 +1,24 @@
+{
+  "name": "finger-learning-english",
+  "version": "0.1.0",
+  "description": "指尖英语：选中任何英文，按 ⌥D，Claude 当场讲解单词、短语和句式。macOS 菜单栏应用。",
+  "keywords": ["english", "learning", "translate", "macos", "menubar", "claude", "claude-code"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/berrylucas777-crypto/finger-learning-english.git"
+  },
+  "homepage": "https://github.com/berrylucas777-crypto/finger-learning-english#readme",
+  "type": "module",
+  "bin": {
+    "finger-learning-english": "bin/cli.mjs"
+  },
+  "files": ["bin", "Sources", "scripts", "dist/FingerEnglish.zip", "README.md", "LICENSE"],
+  "os": ["darwin"],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "bash scripts/build.sh"
+  }
+}
