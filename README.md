@@ -1,5 +1,7 @@
 # 指尖英语 · Finger Learning English
 
+> **已停止维护。** 划词翻译与 AI 讲解已有成熟的开源方案 [Easydict](https://github.com/tisfeng/Easydict)（支持划词、截图 OCR、系统词典，以及调用本机 Claude Code），推荐直接使用它：`brew install --cask easydict`。
+
 读英文时遇到看不懂的地方，选中它，按 **⌥D**，Claude 当场讲给你听。
 
 单词给音标、搭配、例句和记忆点；短语讲清来历和语气；长句拆出主干、从句和句式，再给一个仿写。讲完可以继续追问，也可以一键收藏。
@@ -54,7 +56,7 @@ claude
 | ⌥D | 讲解选中的英文 |
 | ⌥S | 在屏幕上拖一个框，讲解框里的英文；单击取鼠标下的单词（需要录屏权限） |
 | ⌥⇧D | 打开收藏本 |
-| Esc | 关闭讲解面板 |
+| Esc | 关闭讲解面板（点面板以外的任何地方也会自动收起） |
 
 - **选中即讲**：网页、PDF、飞书、微信、编辑器里的文字，选中后按 ⌥D。
 - **框选屏幕**：图片、视频字幕、扫描件这类无法选中的文字，按 ⌥S 拖一个框。
@@ -68,14 +70,14 @@ claude
 
 ```json
 {
-  "model": "sonnet",
+  "model": "haiku",
   "effort": "low"
 }
 ```
 
 | 字段 | 说明 |
 | --- | --- |
-| `model` | 传给 Claude Code 的模型名，例如 `sonnet`、`opus`、`haiku` |
+| `model` | 传给 Claude Code 的模型名，默认 `haiku`（最轻量、出字最快），也可以换成 `sonnet`、`opus` |
 | `effort` | 思考强度，`low` 出字最快 |
 | `claudePath` | Claude Code 可执行文件的完整路径，自动查找失败时填写 |
 

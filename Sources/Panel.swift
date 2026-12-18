@@ -160,7 +160,8 @@ struct LessonView: View {
 
 private final class KeyPanel: NSPanel {
     override var canBecomeKey: Bool { true }
-    override func cancelOperation(_ sender: Any?) { orderOut(nil) } // Esc 关闭
+    override func cancelOperation(_ sender: Any?) { onEscape?() } // Esc 关闭
+    var onEscape: (() -> Void)?
 }
 
 final class LessonPanel {
@@ -179,6 +180,7 @@ final class LessonPanel {
         panel.isMovableByWindowBackground = true
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
         panel.contentView = NSHostingView(rootView: LessonView(lesson: lesson))
+        (panel as? KeyPanel)?.onEscape = { [weak self] in self?.hide() }
     }
 
     /// 首次出现在鼠标旁边；已经开着就留在用户摆好的位置
@@ -187,7 +189,23 @@ final class LessonPanel {
         present()
     }
 
+    /// 点面板以外的任何地方就自动收起，看完不用再手动关
+    private var clickMonitor: Any?
+
+    func hide() {
+        panel.orderOut(nil)
+        if let clickMonitor { NSEvent.removeMonitor(clickMonitor) }
+        clickMonitor = nil
+    }
+
     private func present() {
+        if clickMonitor == nil {
+            clickMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) {
+                [weak self] _ in
+                guard let self, !self.panel.frame.contains(NSEvent.mouseLocation) else { return }
+                self.hide()
+            }
+        }
         if !panel.isVisible {
             let mouse = NSEvent.mouseLocation
             let visible = (NSScreen.screens.first { $0.frame.contains(mouse) } ?? NSScreen.main)?

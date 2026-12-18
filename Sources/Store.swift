@@ -12,7 +12,7 @@ enum Paths {
 
 /// config.json：model / effort / claudePath 三个可选项
 struct Config: Codable {
-    var model = "sonnet"
+    var model = "haiku"
     var effort = "low"
     var claudePath: String?
 
@@ -34,7 +34,7 @@ struct Config: Codable {
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        model = try c.decodeIfPresent(String.self, forKey: .model) ?? "sonnet"
+        model = try c.decodeIfPresent(String.self, forKey: .model) ?? "haiku"
         effort = try c.decodeIfPresent(String.self, forKey: .effort) ?? "low"
         claudePath = try c.decodeIfPresent(String.self, forKey: .claudePath)
     }

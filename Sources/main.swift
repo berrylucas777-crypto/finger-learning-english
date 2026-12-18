@@ -49,6 +49,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// fingerenglish://explain?text=...  讲解一段英文
     /// fingerenglish://ask?text=...      对当前讲解追问
     /// fingerenglish://snapshot          把面板渲染到应用数据目录的 snapshot.png（调试用）
+    /// fingerenglish://selection         等同按 ⌥D，讲解前台应用的选中文字
     /// fingerenglish://status            把权限和 Claude Code 状态写到 status.json（调试用）
     func application(_ application: NSApplication, open urls: [URL]) {
         for url in urls where url.scheme == "fingerenglish" {
@@ -58,6 +59,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             case "explain": if let text { explain(text, fromScreen: false) }
             case "ask": if let text { lessonPanel.lesson.followUp(text) }
             case "snapshot": lessonPanel.snapshot(to: Paths.support.appendingPathComponent("snapshot.png"))
+            case "selection": explainSelection()
+            case "probe":
+                // 调试：只读取选中文字，不进入讲解，结果写到 probe.txt
+                Task { @MainActor in
+                    try? await Task.sleep(nanoseconds: 3_000_000_000) // 留时间切回要测的应用
+                    let front = NSWorkspace.shared.frontmostApplication?.localizedName ?? "?"
+                    let text = await Selection.current()
+                    try? "front=\(front)\ntrusted=\(AXIsProcessTrusted())\nselection=\(text ?? "nil")\n"
+                        .write(to: Paths.support.appendingPathComponent("probe.txt"), atomically: true, encoding: .utf8)
+                }
             case "status":
                 let status: [String: Bool] = ["accessibility": AXIsProcessTrusted(),
                                               "screenRecording": CGPreflightScreenCaptureAccess(),
